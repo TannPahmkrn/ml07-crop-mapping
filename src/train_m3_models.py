@@ -1,7 +1,6 @@
 import gc
 import json
 import time
-from pathlib import Path
 import numpy as np
 import pandas as pd
 from sklearn.dummy import DummyClassifier
@@ -17,11 +16,11 @@ from sklearn.model_selection import train_test_split
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from data_prep import load_winnipeg_data
+from src.data_prep import PROJECT_ROOT, load_winnipeg_data
 
 
 def main():
-    out_dir = Path("reports/m3_validation")
+    out_dir = PROJECT_ROOT / "reports" / "m3_validation"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     X, y = load_winnipeg_data()
@@ -43,7 +42,10 @@ def main():
     print(f"Split -> Train: {X_train.shape}, Val: {X_val.shape}", flush=True)
 
     model_specs = [
-        ("baseline_dummy_stratified", lambda: DummyClassifier(strategy="stratified", random_state=42)),
+        (
+            "baseline_dummy_stratified",
+            lambda: DummyClassifier(strategy="stratified", random_state=42),
+        ),
         (
             "logreg_scaled",
             lambda: make_pipeline(
