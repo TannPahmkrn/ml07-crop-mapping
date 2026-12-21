@@ -1,0 +1,5 @@
+model,val_macro_f1,val_weighted_f1,val_balanced_acc,val_accuracy,train_sec,val_infer_sec
+rf_120_d20,0.9911,0.9956,0.9894,0.9956,226.27,0.3
+logreg_scaled,0.982,0.9906,0.9768,0.9906,20.74,0.05
+hgb_200,0.9525,0.9912,0.9621,0.9911,19.3,1.44
+baseline_dummy_stratified,0.1434,0.21,0.1436,0.2102,0.01,0.01
