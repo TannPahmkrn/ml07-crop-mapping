@@ -1,85 +1,150 @@
+from __future__ import annotations
+
 from pathlib import Path
+from typing import Dict, Iterable, List, Optional, Tuple
+
 import numpy as np
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+N_FEATURES = 174
+RADAR_SLICE = slice(0, 98)     # f1..f98
+OPTICAL_SLICE = slice(98, 174)  # f99..f174
 
 
-def _resolve_path(path: str | Path) -> Path:
-    p = Path(path)
-    return p if p.is_absolute() else PROJECT_ROOT / p
+def feature_names(n_features: int = N_FEATURES) -> List[str]:
+    return [f"f{i}" for i in range(1, n_features + 1)]
 
 
-def load_winnipeg_data(
-    txt_path: str | Path = "data/WinnipegDataset.txt",
-    parquet_path: str | Path = "data/winnipeg.parquet",
-):
-    """Đọc WinnipegDataset.txt (kiểu float32) và cache ra .parquet để đọc nhanh."""
-    p_parquet = _resolve_path(parquet_path)
-    if p_parquet.exists():
-        df = pd.read_parquet(p_parquet)
-    else:
-        p_txt = _resolve_path(txt_path)
-        if not p_txt.exists():
-            raise FileNotFoundError(
-                f"Không tìm thấy {txt_path}. Hãy đặt WinnipegDataset.txt vào thư mục data/."
-            )
-        df = pd.read_csv(p_txt, sep=None, engine="python", dtype=np.float32)
-        if df.shape[1] != 175:
-            df = pd.read_csv(
-                p_txt, sep=r"[,\s]+", engine="python", header=None, dtype=np.float32
-            )
-            df.columns = ["label"] + [f"f{i}" for i in range(1, df.shape[1])]
-        df["label"] = df["label"].astype(np.int64)
-        p_parquet.parent.mkdir(parents=True, exist_ok=True)
-        df.to_parquet(p_parquet, index=False)
-
-    y = df["label"].to_numpy()
-    X = df.drop(columns=["label"]).to_numpy(dtype=np.float32)
+def load_winnipeg_txt(path: Path, dtype: np.dtype = np.float32) -> Tuple[np.ndarray, np.ndarray]:
+    df = pd.read_csv(path, header=None, sep=r"[,\s]+", engine="python")
+    X = df.iloc[:, :-1].to_numpy(dtype=dtype)
+    y = df.iloc[:, -1].to_numpy(dtype=np.int64)
     return X, y
 
 
-def block_split_per_class(X: np.ndarray, y: np.ndarray, test_ratio: float = 0.2):
-    """Chia theo khối: lấy test_ratio dòng cuối của mỗi lớp làm Test, phần còn lại làm Train."""
-    train_idx, test_idx = [], []
+def load_dataset(
+    data_dir: Optional[Path] = None,
+    prefer_parquet: bool = True,
+    dtype: np.dtype = np.float32,
+    with_feature_names: bool = False,
+):
+    data_dir = Path(data_dir) if data_dir else PROJECT_ROOT / "data"
+    parquet_path = data_dir / "winnipeg.parquet"
+    txt_path = data_dir / "WinnipegDataset.txt"
+
+    if prefer_parquet and parquet_path.exists():
+        df = pd.read_parquet(parquet_path)
+        label_col = "label" if "label" in df.columns else df.columns[-1]
+        feat_cols = [c for c in df.columns if c != label_col]
+        X = df[feat_cols].to_numpy(dtype=dtype)
+        y = df[label_col].to_numpy(dtype=np.int64)
+    elif txt_path.exists():
+        X, y = load_winnipeg_txt(txt_path, dtype=dtype)
+    else:
+        raise FileNotFoundError(f"Không tìm thấy dữ liệu tại {parquet_path} hoặc {txt_path}")
+
+    if with_feature_names:
+        return pd.DataFrame(X, columns=feature_names(X.shape[1])), y
+    return X, y
+
+
+def split_features_by_source(X: np.ndarray) -> Dict[str, np.ndarray]:
+    return {
+        "radar": X[:, RADAR_SLICE],
+        "optical": X[:, OPTICAL_SLICE],
+        "both": X,
+    }
+
+
+def block_split_per_class(
+    y: np.ndarray,
+    test_frac: float = 0.20,
+    val_frac_of_rest: float = 0.25,
+    random_state: int = 42,
+) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+    y = np.asarray(y)
+    train_idx_parts, val_idx_parts, test_idx_parts = [], [], []
+
     for cls in np.unique(y):
-        idx = np.flatnonzero(y == cls)
-        n_test = max(1, int(np.floor(len(idx) * test_ratio)))
-        test_idx.append(idx[-n_test:])
-        train_idx.append(idx[:-n_test])
+        cls_idx = np.flatnonzero(y == cls)
+        n_cls = len(cls_idx)
+        n_test = max(1, int(round(n_cls * test_frac))) if n_cls > 1 else 0
+        test_part = cls_idx[-n_test:] if n_test > 0 else np.empty(0, dtype=np.int64)
+        rest_part = cls_idx[:-n_test] if n_test > 0 else cls_idx
+
+        if len(rest_part) >= 2 and val_frac_of_rest > 0:
+            tr_part, va_part = train_test_split(
+                rest_part,
+                test_size=val_frac_of_rest,
+                random_state=random_state,
+                stratify=y[rest_part],
+            )
+        else:
+            tr_part, va_part = rest_part, np.empty(0, dtype=np.int64)
+
+        train_idx_parts.append(tr_part)
+        val_idx_parts.append(va_part)
+        test_idx_parts.append(test_part)
+
     return (
-        X[np.concatenate(train_idx)],
-        X[np.concatenate(test_idx)],
-        y[np.concatenate(train_idx)],
-        y[np.concatenate(test_idx)],
+        np.sort(np.concatenate(train_idx_parts)),
+        np.sort(np.concatenate(val_idx_parts)),
+        np.sort(np.concatenate(test_idx_parts)),
     )
 
 
-def random_split_data(X: np.ndarray, y: np.ndarray, test_size: float = 0.2, seed: int = 42):
-    """Chia ngẫu nhiên phân tầng để đối chiếu."""
-    return train_test_split(X, y, test_size=test_size, stratify=y, random_state=seed)
+def stratified_split_indices(
+    y: np.ndarray,
+    val_size: float = 0.15,
+    test_size: float = 0.15,
+    random_state: int = 42,
+) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+    idx = np.arange(len(y))
+    temp_size = val_size + test_size
+    train_idx, temp_idx = train_test_split(
+        idx, test_size=temp_size, stratify=y, random_state=random_state
+    )
+    rel_val = val_size / temp_size
+    val_idx, test_idx = train_test_split(
+        temp_idx, test_size=(1.0 - rel_val), stratify=y[temp_idx], random_state=random_state
+    )
+    return np.sort(train_idx), np.sort(val_idx), np.sort(test_idx)
 
 
-def mask_labels_per_class(y_train: np.ndarray, k_per_class: int, seed: int = 42):
-    """Giữ lại tối đa k_per_class nhãn mỗi lớp, phần còn lại gán -1 (che nhãn)."""
+def mask_labels_per_class(
+    y_train: np.ndarray,
+    k_per_class: int,
+    seed: int = 42,
+    unlabeled_value: int = -1,
+) -> np.ndarray:
     rng = np.random.default_rng(seed)
-    y_masked = np.full_like(y_train, fill_value=-1)
+    y_masked = np.full_like(y_train, fill_value=unlabeled_value)
     for cls in np.unique(y_train):
-        cls_indices = np.flatnonzero(y_train == cls)
-        n_keep = min(k_per_class, len(cls_indices))
-        chosen = rng.choice(cls_indices, size=n_keep, replace=False)
-        y_masked[chosen] = cls
+        cls_idx = np.flatnonzero(y_train == cls)
+        take = min(k_per_class, len(cls_idx))
+        chosen = rng.choice(cls_idx, size=take, replace=False)
+        y_masked[chosen] = y_train[chosen]
     return y_masked
 
 
-if __name__ == "__main__":
-    X, y = load_winnipeg_data()
-    print(f"X={X.shape}, y={y.shape}, classes={np.unique(y, return_counts=True)}")
-    X_tr, X_te, y_tr, y_te = block_split_per_class(X, y, test_ratio=0.2)
-    print(f"Block split -> Train={X_tr.shape}, Test={X_te.shape}")
-    for k in [10, 50, 200, 500]:
-        y_m = mask_labels_per_class(y_tr, k_per_class=k, seed=42)
-        print(
-            f"k={k}/lớp -> nhãn mở={int(np.sum(y_m != -1))}, bị che={int(np.sum(y_m == -1))}"
-        )
+def summarize_split(
+    y: np.ndarray,
+    train_idx: Iterable[int],
+    val_idx: Iterable[int],
+    test_idx: Iterable[int],
+    split_mode: str,
+) -> Dict:
+    train_idx = np.asarray(list(train_idx))
+    val_idx = np.asarray(list(val_idx))
+    test_idx = np.asarray(list(test_idx))
+    classes, counts = np.unique(y, return_counts=True)
+    return {
+        "split_mode": split_mode,
+        "n_total": int(len(y)),
+        "n_train": int(len(train_idx)),
+        "n_val": int(len(val_idx)),
+        "n_test": int(len(test_idx)),
+        "class_counts": {int(c): int(n) for c, n in zip(classes, counts)},
+    }
