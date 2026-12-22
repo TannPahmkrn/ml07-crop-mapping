@@ -1,0 +1,65 @@
+{
+  "strategy": "random_stratified_60_20_20",
+  "role": "full_label_upper_bound_benchmark",
+  "ratios_target": {
+    "train": 0.6,
+    "val": 0.2,
+    "test": 0.2
+  },
+  "ratios_actual": {
+    "train": 0.6,
+    "val": 0.2,
+    "test": 0.2
+  },
+  "total_samples": 325834,
+  "n_features": 174,
+  "labels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "class_names": {
+    "1": "Ngô (Corn)",
+    "2": "Đậu Hà Lan (Peas)",
+    "3": "Cải dầu (Canola)",
+    "4": "Đậu tương (Soybeans)",
+    "5": "Yến mạch (Oats)",
+    "6": "Lúa mì (Wheat)",
+    "7": "Cây lá rộng (Broadleaf)"
+  },
+  "train_samples": 195500,
+  "val_samples": 65167,
+  "test_samples": 65167,
+  "train_class_counts": {
+    "1": 23498,
+    "2": 2159,
+    "3": 45403,
+    "4": 44440,
+    "5": 28270,
+    "6": 51044,
+    "7": 686
+  },
+  "val_class_counts": {
+    "1": 7832,
+    "2": 719,
+    "3": 15135,
+    "4": 14814,
+    "5": 9424,
+    "6": 17015,
+    "7": 228
+  },
+  "test_class_counts": {
+    "1": 7832,
+    "2": 720,
+    "3": 15135,
+    "4": 14813,
+    "5": 9423,
+    "6": 17015,
+    "7": 229
+  },
+  "note": "Test 20% được khóa kín cho Mốc 4. Thí nghiệm ít nhãn (k=10..500) chạy ở 03_models.ipynb."
+}

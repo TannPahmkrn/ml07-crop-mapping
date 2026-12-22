@@ -1,0 +1,7 @@
+model,split_mode,val_macro_f1,val_weighted_f1,val_balanced_acc,val_accuracy,val_class7_f1,train_sec,val_infer_sec
+hgb_200_balanced,random,0.993,0.9973,0.9959,0.9973,0.9657,93.14,1.27
+rf_120_d20,random,0.9903,0.9957,0.9921,0.9957,0.9569,124.38,0.34
+logreg_scaled_balanced,random,0.9857,0.9906,0.9898,0.9906,0.951,57.2,0.05
+logreg_scaled,random,0.9841,0.9909,0.9833,0.9909,0.9383,31.79,0.06
+hgb_200,random,0.9449,0.9897,0.9574,0.9896,0.7227,7.47,0.43
+baseline_dummy_stratified,random,0.1433,0.2079,0.1434,0.208,0.0123,0.0,0.01

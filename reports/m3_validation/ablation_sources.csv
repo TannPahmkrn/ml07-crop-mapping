@@ -1,0 +1,4 @@
+source,n_features,val_macro_f1,val_weighted_f1,val_balanced_acc,val_accuracy,val_class7_f1,train_sec
+radar,98,0.9579,0.9519,0.9627,0.9516,0.953,96.33
+optical,76,0.9335,0.9421,0.9268,0.9434,0.8676,58.17
+both,174,0.9795,0.9731,0.9819,0.9729,1.0,123.5
