@@ -1,5 +1,7 @@
-model,val_macro_f1,val_weighted_f1,val_balanced_acc,val_accuracy,train_sec,val_infer_sec
-rf_120_d20,0.9911,0.9956,0.9894,0.9956,226.27,0.3
-logreg_scaled,0.982,0.9906,0.9768,0.9906,20.74,0.05
-hgb_200,0.9525,0.9912,0.9621,0.9911,19.3,1.44
-baseline_dummy_stratified,0.1434,0.21,0.1436,0.2102,0.01,0.01
+model,split_mode,val_macro_f1,val_weighted_f1,val_balanced_acc,val_accuracy,val_class7_f1,train_sec,val_infer_sec
+rf_120_d20,block,0.9795,0.9731,0.9819,0.9729,1.0,119.07,0.34
+hgb_200_balanced,block,0.9781,0.9742,0.9791,0.974,0.9867,102.0,1.75
+logreg_scaled,block,0.9606,0.958,0.9635,0.9574,0.9464,42.72,0.08
+logreg_scaled_balanced,block,0.9574,0.9514,0.9652,0.9506,0.9586,24.9,0.03
+hgb_200,block,0.9307,0.9698,0.9433,0.9696,0.7437,7.2,0.4
+baseline_dummy_stratified,block,0.1433,0.2079,0.1434,0.2081,0.0123,0.02,0.01

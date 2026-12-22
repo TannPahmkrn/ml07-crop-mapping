@@ -1,0 +1,279 @@
+{
+  "split_ratios": {
+    "train": 0.6,
+    "val": 0.2,
+    "test": 0.2
+  },
+  "quality_audit": {
+    "nan_train": 0,
+    "inf_train": 0,
+    "nan_val": 0,
+    "inf_val": 0,
+    "dup_extra_rows_train": 0,
+    "conflict_feature_groups_train": 0,
+    "conflict_rows_train": 0,
+    "exact_overlap_unique_rows_train_val": 2,
+    "constant_cols_train": [],
+    "duplicate_col_groups_train": [
+      [
+        "f54",
+        "f86"
+      ],
+      [
+        "f2",
+        "f39"
+      ],
+      [
+        "f151",
+        "f153"
+      ],
+      [
+        "f51",
+        "f88"
+      ]
+    ]
+  },
+  "pca_thresholds": {
+    "n90": 21,
+    "n95": 32,
+    "n99": 56
+  },
+  "sensor_importance_share": {
+    "radar_f1_f98": 0.5138,
+    "optical_f99_f174": 0.4862
+  },
+  "ablation_sources": [
+    {
+      "source": "radar",
+      "n_features": 98,
+      "val_macro_f1": 0.9579,
+      "val_weighted_f1": 0.9519,
+      "val_balanced_acc": 0.9627,
+      "val_accuracy": 0.9516,
+      "val_class7_f1": 0.953,
+      "train_sec": 96.33
+    },
+    {
+      "source": "optical",
+      "n_features": 76,
+      "val_macro_f1": 0.9335,
+      "val_weighted_f1": 0.9421,
+      "val_balanced_acc": 0.9268,
+      "val_accuracy": 0.9434,
+      "val_class7_f1": 0.8676,
+      "train_sec": 58.17
+    },
+    {
+      "source": "both",
+      "n_features": 174,
+      "val_macro_f1": 0.9795,
+      "val_weighted_f1": 0.9731,
+      "val_balanced_acc": 0.9819,
+      "val_accuracy": 0.9729,
+      "val_class7_f1": 1.0,
+      "train_sec": 123.5
+    }
+  ],
+  "dim_reduction_results": [
+    {
+      "method": "PCA",
+      "n_dims": 6,
+      "val_macro_f1": 0.9561,
+      "val_class7_f1": 0.9867,
+      "train_sec": 13.24
+    },
+    {
+      "method": "PCA",
+      "n_dims": 16,
+      "val_macro_f1": 0.9628,
+      "val_class7_f1": 0.9469,
+      "train_sec": 14.34
+    },
+    {
+      "method": "PCA",
+      "n_dims": 32,
+      "val_macro_f1": 0.9702,
+      "val_class7_f1": 0.953,
+      "train_sec": 14.0
+    },
+    {
+      "method": "PCA",
+      "n_dims": 64,
+      "val_macro_f1": 0.9567,
+      "val_class7_f1": 0.9554,
+      "train_sec": 16.48
+    },
+    {
+      "method": "PCA",
+      "n_dims": 100,
+      "val_macro_f1": 0.9587,
+      "val_class7_f1": 0.9509,
+      "train_sec": 79.53
+    },
+    {
+      "method": "LDA",
+      "n_dims": 2,
+      "val_macro_f1": 0.7677,
+      "val_class7_f1": 0.3859,
+      "train_sec": 8.66
+    },
+    {
+      "method": "LDA",
+      "n_dims": 4,
+      "val_macro_f1": 0.9529,
+      "val_class7_f1": 0.9978,
+      "train_sec": 11.46
+    },
+    {
+      "method": "LDA",
+      "n_dims": 6,
+      "val_macro_f1": 0.9765,
+      "val_class7_f1": 0.9679,
+      "train_sec": 4.03
+    },
+    {
+      "method": "RF_Importance",
+      "n_dims": 6,
+      "val_macro_f1": 0.7454,
+      "val_class7_f1": 0.0723,
+      "train_sec": 8.23
+    },
+    {
+      "method": "RF_Importance",
+      "n_dims": 16,
+      "val_macro_f1": 0.968,
+      "val_class7_f1": 0.9258,
+      "train_sec": 9.2
+    },
+    {
+      "method": "RF_Importance",
+      "n_dims": 32,
+      "val_macro_f1": 0.9622,
+      "val_class7_f1": 0.9262,
+      "train_sec": 13.49
+    },
+    {
+      "method": "RF_Importance",
+      "n_dims": 64,
+      "val_macro_f1": 0.9715,
+      "val_class7_f1": 0.9471,
+      "train_sec": 19.41
+    },
+    {
+      "method": "RF_Importance",
+      "n_dims": 100,
+      "val_macro_f1": 0.9544,
+      "val_class7_f1": 0.9443,
+      "train_sec": 41.37
+    },
+    {
+      "method": "Full_174",
+      "n_dims": 174,
+      "val_macro_f1": 0.9605,
+      "val_class7_f1": 0.9488,
+      "train_sec": 26.49
+    }
+  ],
+  "top20_features": [
+    {
+      "feature": "f140",
+      "source": "optical",
+      "importance": 0.0347966856838711
+    },
+    {
+      "feature": "f129",
+      "source": "optical",
+      "importance": 0.03227815173268983
+    },
+    {
+      "feature": "f102",
+      "source": "optical",
+      "importance": 0.03165391057337277
+    },
+    {
+      "feature": "f100",
+      "source": "optical",
+      "importance": 0.02912398868406826
+    },
+    {
+      "feature": "f113",
+      "source": "optical",
+      "importance": 0.026665999395341314
+    },
+    {
+      "feature": "f118",
+      "source": "optical",
+      "importance": 0.02469897354282256
+    },
+    {
+      "feature": "f138",
+      "source": "optical",
+      "importance": 0.023834591673812234
+    },
+    {
+      "feature": "f114",
+      "source": "optical",
+      "importance": 0.021197876322599816
+    },
+    {
+      "feature": "f121",
+      "source": "optical",
+      "importance": 0.019723803980729492
+    },
+    {
+      "feature": "f1",
+      "source": "radar",
+      "importance": 0.01911484699503749
+    },
+    {
+      "feature": "f25",
+      "source": "radar",
+      "importance": 0.01565669000668502
+    },
+    {
+      "feature": "f92",
+      "source": "radar",
+      "importance": 0.015097588447096397
+    },
+    {
+      "feature": "f111",
+      "source": "optical",
+      "importance": 0.015015826154581675
+    },
+    {
+      "feature": "f56",
+      "source": "radar",
+      "importance": 0.014687675026331814
+    },
+    {
+      "feature": "f52",
+      "source": "radar",
+      "importance": 0.01464932587372854
+    },
+    {
+      "feature": "f27",
+      "source": "radar",
+      "importance": 0.013957245250540196
+    },
+    {
+      "feature": "f2",
+      "source": "radar",
+      "importance": 0.013868711972374678
+    },
+    {
+      "feature": "f62",
+      "source": "radar",
+      "importance": 0.01344651669896422
+    },
+    {
+      "feature": "f40",
+      "source": "radar",
+      "importance": 0.013194631003550067
+    },
+    {
+      "feature": "f99",
+      "source": "optical",
+      "importance": 0.01253104985509163
+    }
+  ]
+}
