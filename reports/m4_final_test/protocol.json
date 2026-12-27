@@ -1,0 +1,14 @@
+{
+  "split": "block_split_per_class_60_20_20",
+  "seed": 42,
+  "test_n": 65163,
+  "test_used_for_model_selection": false,
+  "configurations": [
+    "RF_120_d20_full_train",
+    "RF_120_d20_k500_seed42",
+    "LabelSpreading_kNN_PCA32_k500_seed42",
+    "LogReg_ActiveLearning_uncertainty_n490_seed42"
+  ],
+  "note": "Few-label test scores are from one reproducible seed (42); they are not the five-seed validation averages from M3.",
+  "active_learning_correction": "The initial Active Learning run omitted StandardScaler and is invalid. Its result was replaced by a corrected seed-42, 490-label run matching the M3 StandardScaler + LogisticRegression pipeline. Test had already been accessed in the initial run; no tuning was performed."
+}

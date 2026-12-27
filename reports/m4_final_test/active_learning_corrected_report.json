@@ -1,0 +1,136 @@
+{
+  "protocol_note": "Corrected implementation to match M3 StandardScaler + LogisticRegression. This is a post-error correction run; Test had already been accessed in the earlier erroneous run. No tuning was performed.",
+  "seed": 42,
+  "n_labeled": 490,
+  "labels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "confusion_matrix_rows_true_cols_pred": [
+    [
+      7259,
+      0,
+      37,
+      344,
+      6,
+      76,
+      110
+    ],
+    [
+      8,
+      685,
+      10,
+      14,
+      2,
+      0,
+      0
+    ],
+    [
+      6,
+      2,
+      14979,
+      31,
+      76,
+      38,
+      2
+    ],
+    [
+      111,
+      0,
+      0,
+      14543,
+      89,
+      70,
+      0
+    ],
+    [
+      58,
+      0,
+      2,
+      616,
+      8588,
+      145,
+      14
+    ],
+    [
+      16,
+      0,
+      10,
+      144,
+      749,
+      16069,
+      26
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      226
+    ]
+  ],
+  "classification_report": {
+    "1": {
+      "precision": 0.9731867542566027,
+      "recall": 0.9268386108273748,
+      "f1-score": 0.9494473873520372,
+      "support": 7832.0
+    },
+    "2": {
+      "precision": 0.9970887918486172,
+      "recall": 0.952712100139082,
+      "f1-score": 0.9743954480796586,
+      "support": 719.0
+    },
+    "3": {
+      "precision": 0.9960766059316398,
+      "recall": 0.9897581604334611,
+      "f1-score": 0.9929073313005435,
+      "support": 15134.0
+    },
+    "4": {
+      "precision": 0.9267779760387459,
+      "recall": 0.9817727671639775,
+      "f1-score": 0.9534830355679397,
+      "support": 14813.0
+    },
+    "5": {
+      "precision": 0.903049421661409,
+      "recall": 0.9113870317308713,
+      "f1-score": 0.9071990704061691,
+      "support": 9423.0
+    },
+    "6": {
+      "precision": 0.9798768217574242,
+      "recall": 0.9444575055836371,
+      "f1-score": 0.9618411995331159,
+      "support": 17014.0
+    },
+    "7": {
+      "precision": 0.5978835978835979,
+      "recall": 0.9912280701754386,
+      "f1-score": 0.7458745874587459,
+      "support": 228.0
+    },
+    "accuracy": 0.956815984531099,
+    "macro avg": {
+      "precision": 0.910562852768291,
+      "recall": 0.9568791780076917,
+      "f1-score": 0.92644972281403,
+      "support": 65163.0
+    },
+    "weighted avg": {
+      "precision": 0.9585081629133402,
+      "recall": 0.956815984531099,
+      "f1-score": 0.9571478973944586,
+      "support": 65163.0
+    }
+  }
+}
